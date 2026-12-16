@@ -26,10 +26,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: |
+            pyproject.toml
+            security-constraints.txt
 
       - name: Install build tools
-        run: python -m pip install --upgrade build twine
+        run: python -m pip install -c security-constraints.txt --upgrade pip build twine
 
       - name: Verify release tag matches package version
         env:

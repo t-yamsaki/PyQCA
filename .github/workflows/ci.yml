@@ -39,12 +39,15 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: |
+            pyproject.toml
+            security-constraints.txt
 
       - name: Install test dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[test,viz,mlqca]"
+          python -m pip install -c security-constraints.txt --upgrade pip
+          python -m pip install -c security-constraints.txt -e ".[test,viz,mlqca]"
+          python -m pip check
 
       - name: Run test suite
         run: |
@@ -67,12 +70,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: |
+            pyproject.toml
+            security-constraints.txt
 
       - name: Install quality tools
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install build flake8 isort ruff twine
+          python -m pip install -c security-constraints.txt --upgrade pip
+          python -m pip install -c security-constraints.txt build flake8 isort ruff twine
 
       - name: Run Ruff
         run: python -m ruff check src tests docs/conf.py

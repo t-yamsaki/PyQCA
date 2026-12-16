@@ -13,7 +13,8 @@ From a clean checkout with the proposed release changes:
 
 .. code-block:: console
 
-   python -m pip install -e ".[dev,mlqca]"
+   python -m pip install --upgrade -c security-constraints.txt pip
+   python -m pip install -c security-constraints.txt -e ".[dev,mlqca]"
    python -m pytest
    python -m sphinx -W --keep-going -b html docs docs/_build/html
    python -m build

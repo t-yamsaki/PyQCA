@@ -14,7 +14,8 @@ Local documentation build
 
 .. code-block:: console
 
-   python -m pip install -e ".[docs]"
+   python -m pip install --upgrade -c security-constraints.txt pip
+   python -m pip install -c security-constraints.txt -e ".[docs]"
    sphinx-build -W --keep-going -b html docs docs/_build/html
 
 Open ``docs/_build/html/index.html`` after the build completes.
