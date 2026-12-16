@@ -24,7 +24,8 @@ Read the Docsで公開できる構成です。
 ローカルでビルドする場合:
 
 ```bash
-python -m pip install -e ".[docs]"
+python -m pip install --upgrade -c security-constraints.txt pip
+python -m pip install -c security-constraints.txt -e ".[docs]"
 python -m sphinx -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -56,25 +57,25 @@ Read the Docs projectを接続するまでは、ビルド後に
 ```bash
 git clone https://github.com/t-yamsaki/PyQCA.git
 cd PyQCA
-pip install -e .
+pip install -c security-constraints.txt -e .
 ```
 
 可視化機能も使う場合:
 
 ```bash
-pip install -e ".[viz]"
+pip install -c security-constraints.txt -e ".[viz]"
 ```
 
 mlQCA 機能を使う場合:
 
 ```bash
-pip install -e ".[mlqca]"
+pip install -c security-constraints.txt -e ".[mlqca]"
 ```
 
 外部SHAPパッケージも含める場合:
 
 ```bash
-pip install -e ".[mlqca-explain]"
+pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
 PyPIに0.3.0が公開された後:

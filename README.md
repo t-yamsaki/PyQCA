@@ -29,7 +29,8 @@ https://pyqca.readthedocs.io/en/latest/.
 Build it locally with:
 
 ```bash
-python -m pip install -e ".[docs]"
+python -m pip install --upgrade -c security-constraints.txt pip
+python -m pip install -c security-constraints.txt -e ".[docs]"
 python -m sphinx -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -519,7 +520,7 @@ reporting, and stability analysis are performed by PyQCA.
 Install the optional dependencies:
 
 ```bash
-pip install -e ".[mlqca]"
+pip install -c security-constraints.txt -e ".[mlqca]"
 ```
 
 The `mlqca-explain` extra additionally installs SHAP for external exploratory
@@ -833,15 +834,15 @@ For development installation:
 ```bash
 git clone https://github.com/t-yamsaki/PyQCA.git
 cd PyQCA
-pip install -e .
+pip install -c security-constraints.txt -e .
 ```
 
 Install optional feature groups as needed:
 
 ```bash
-pip install -e ".[viz]"
-pip install -e ".[mlqca]"
-pip install -e ".[mlqca-explain]"
+pip install -c security-constraints.txt -e ".[viz]"
+pip install -c security-constraints.txt -e ".[mlqca]"
+pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
 After version 0.3.0 is published to PyPI:

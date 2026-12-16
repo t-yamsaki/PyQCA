@@ -1,0 +1,9 @@
+# Security floors for development, docs, visualization, and build tools.
+# Apply with: python -m pip install -c security-constraints.txt ...
+# Constraints restrict resolved versions; they do not install packages.
+# Public advisories and scope: https://github.com/t-yamsaki/PyQCA/issues/62
+certifi>=2026.10.18
+pillow>=13.0.0
+pip>=26.2.0
+soupsieve>=4.0.0
+urllib3>=2.8.0

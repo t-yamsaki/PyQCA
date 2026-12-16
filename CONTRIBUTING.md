@@ -7,8 +7,25 @@ Thank you for considering a contribution to PyQCA.
 ```bash
 git clone https://github.com/t-yamsaki/PyQCA.git
 cd PyQCA
-python -m pip install -e ".[dev]"
+python -m pip install --upgrade -c security-constraints.txt pip
+python -m pip install --upgrade -c security-constraints.txt -e ".[dev,mlqca]"
+python -m pip check
 ```
+
+Apply `security-constraints.txt` whenever installing or updating development,
+documentation, visualization, or release tools. It sets minimum patched versions
+for selected transitive dependencies and pip without adding them to PyQCA's
+core runtime requirements. Constraints do not install packages on their own.
+For example:
+
+```bash
+python -m pip install --upgrade -c security-constraints.txt -e ".[docs]"
+python -m pip install --upgrade -c security-constraints.txt -e ".[viz]"
+```
+
+When updating these floors, check the public advisories linked from issue #62,
+run a dependency audit (for example, `pip-audit`), and verify compatibility with
+Python 3.11 and 3.12. Do not commit virtual environments or local audit reports.
 
 Run the quality checks before submitting a pull request:
 

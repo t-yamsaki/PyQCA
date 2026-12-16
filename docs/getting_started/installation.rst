@@ -30,7 +30,8 @@ Until the first PyPI release, install directly from a local clone:
 
    git clone https://github.com/t-yamsaki/PyQCA.git
    cd PyQCA
-   python -m pip install -e .
+   python -m pip install --upgrade -c security-constraints.txt pip
+   python -m pip install -c security-constraints.txt -e .
 
 Optional features
 -----------------
@@ -40,16 +41,16 @@ Install only the feature groups needed by the analysis:
 .. code-block:: console
 
    # Matplotlib-based plots
-   python -m pip install -e ".[viz]"
+   python -m pip install -c security-constraints.txt -e ".[viz]"
 
    # XGBoost and scikit-learn for qca.mlqca
-   python -m pip install -e ".[mlqca]"
+   python -m pip install -c security-constraints.txt -e ".[mlqca]"
 
    # mlQCA plus the standalone SHAP package
-   python -m pip install -e ".[mlqca-explain]"
+   python -m pip install -c security-constraints.txt -e ".[mlqca-explain]"
 
    # Build this documentation locally
-   python -m pip install -e ".[docs]"
+   python -m pip install -c security-constraints.txt -e ".[docs]"
 
 The base QCA engines do not require XGBoost, scikit-learn, SHAP, or
 Matplotlib.

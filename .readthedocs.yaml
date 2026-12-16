@@ -4,14 +4,13 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.12"
+  jobs:
+    post_create_environment:
+      - python -m pip install --upgrade -c security-constraints.txt pip
+    install:
+      - python -m pip install -c security-constraints.txt ".[docs]"
+      - python -m pip check
 
 sphinx:
   configuration: docs/conf.py
   fail_on_warning: true
-
-python:
-  install:
-    - method: pip
-      path: .
-      extra_requirements:
-        - docs
