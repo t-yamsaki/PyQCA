@@ -57,6 +57,7 @@ Read the Docs projectを接続するまでは、ビルド後に
 ```bash
 git clone https://github.com/t-yamsaki/PyQCA.git
 cd PyQCA
+python -m pip install --upgrade -c security-constraints.txt pip
 pip install -c security-constraints.txt -e .
 ```
 
