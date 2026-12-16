@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Yamasaki"
     given-names: "Taishi"
-version: 0.3.0
+version: 0.3.1
 repository-code: "https://github.com/t-yamsaki/PyQCA"
 url: "https://github.com/t-yamsaki/PyQCA"
 license: MIT

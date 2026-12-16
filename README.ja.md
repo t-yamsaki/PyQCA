@@ -50,7 +50,7 @@ Read the Docs projectを接続するまでは、ビルド後に
 
 ## インストール
 
-このブランチは **0.3.0** の公開準備版です。[変更履歴](https://pyqca.readthedocs.io/en/latest/release_notes.html)に解析結果への影響と移行時の注意点をまとめています。
+このブランチは **0.3.1** の公開準備版です。依存関係の制約と導入手順を改善する保守リリースで、公開 API と QCA の解析動作は 0.3.0 から変更していません。詳細は[変更履歴](https://pyqca.readthedocs.io/en/latest/release_notes.html)を参照してください。制約は pip に明示的に指定する必要があり、0.3.1 のインストールだけでは適用されません。
 
 公開前、または開発版をローカルで利用する場合:
 
@@ -79,10 +79,10 @@ pip install -c security-constraints.txt -e ".[mlqca]"
 pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
-PyPIに0.3.0が公開された後:
+PyPIに0.3.1が公開された後:
 
 ```bash
-python -m pip install "pyqca==0.3.0"
+python -m pip install "pyqca==0.3.1"
 ```
 
 ---
