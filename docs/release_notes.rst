@@ -1,13 +1,38 @@
 Release notes
 =============
 
-0.3.0 (release preparation)
+0.3.1 (release preparation)
 ---------------------------
+
+This maintenance release improves dependency management and installation
+instructions following PR #63. Public APIs and QCA analysis behavior are
+unchanged from 0.3.0. This entry describes the prepared release and does not
+imply a PyPI upload.
+
+Dependency management and installation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Add shared minimum patched versions for Pillow, urllib3, certifi, pip,
+  and soupsieve in ``security-constraints.txt`` for development and
+  optional-tool environments.
+* Apply the constraints to CI, Read the Docs, and release-tool installs,
+  and include the constraints file in pip cache keys.
+* Check dependency consistency in test and documentation jobs.
+* Update English and Japanese installation guides to explicitly upgrade pip
+  before installing from source.
+
+The base runtime requirements remain NumPy and pandas. Constraints do not
+install packages and must be explicitly supplied to pip with
+``-c security-constraints.txt``. Installing PyQCA 0.3.1 alone does not enforce
+these constraints or upgrade pip. See :doc:`getting_started/installation`
+and :doc:`development` for the constrained installation workflow.
+
+0.3.0
+-----
 
 This release collects correctness fixes since the v0.2.0 tag, through PR #60.
 It remains experimental. Re-run saved analyses when upgrading: corrected
 metrics, calibration and minimization can change truth tables and solutions.
-This page describes the prepared release; it does not imply a PyPI upload.
 
 Core QCA and minimization
 ~~~~~~~~~~~~~~~~~~~~~~~~~

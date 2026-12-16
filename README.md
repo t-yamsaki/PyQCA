@@ -827,7 +827,7 @@ model fit or one calibration choice.
 
 ## Installation
 
-This branch prepares **0.3.0**. See the [release notes](https://pyqca.readthedocs.io/en/latest/release_notes.html) for changes that can affect existing analyses.
+This branch prepares **0.3.1**, a maintenance release for dependency constraints and installation guidance. Public APIs and QCA analysis behavior are unchanged from 0.3.0. See the [release notes](https://pyqca.readthedocs.io/en/latest/release_notes.html) for details. The constraints must be explicitly supplied to pip; installing 0.3.1 alone does not enforce them.
 
 For development installation:
 
@@ -846,10 +846,10 @@ pip install -c security-constraints.txt -e ".[mlqca]"
 pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
-After version 0.3.0 is published to PyPI:
+After version 0.3.1 is published to PyPI:
 
 ```bash
-python -m pip install "pyqca==0.3.0"
+python -m pip install "pyqca==0.3.1"
 ```
 
 ---
