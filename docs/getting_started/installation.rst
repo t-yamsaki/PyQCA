@@ -10,14 +10,14 @@ base package.
 Release installation
 --------------------
 
-This documentation prepares version 0.3.1, a maintenance release for dependency
-constraints and installation guidance. Public APIs and QCA analysis behavior
-are unchanged from 0.3.0. Once 0.3.1 is published to PyPI:
+This documentation prepares version 0.3.2, a patch release fixing truth-table
+plot alignment, cutoff lines, and inclusion displays. QCA calculations and
+numerical truth tables are unchanged. Once 0.3.2 is published to PyPI:
 
 .. code-block:: console
 
-   python -m pip install "pyqca==0.3.1"
-   python -m pip install "pyqca[viz,mlqca]==0.3.1"
+   python -m pip install "pyqca==0.3.2"
+   python -m pip install "pyqca[viz,mlqca]==0.3.2"
 
 Before publication, use the source installation below. The distribution name
 is ``pyqca``; the Python import name is ``qca``. Python 3.11 and 3.12 are
@@ -26,7 +26,7 @@ tested in CI. See :doc:`../release_notes` before upgrading an existing analysis.
 Development install
 -------------------
 
-Until the first PyPI release, install directly from a local clone:
+To install the development version, use a local clone:
 
 .. code-block:: console
 

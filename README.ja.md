@@ -50,7 +50,7 @@ Read the Docs projectを接続するまでは、ビルド後に
 
 ## インストール
 
-このブランチは **0.3.1** の公開準備版です。依存関係の制約と導入手順を改善する保守リリースで、公開 API と QCA の解析動作は 0.3.0 から変更していません。詳細は[変更履歴](https://pyqca.readthedocs.io/en/latest/release_notes.html)を参照してください。制約は pip に明示的に指定する必要があり、0.3.1 のインストールだけでは適用されません。
+このブランチは **0.3.2** の公開準備版です。真理表の図で棒グラフの行位置、基準線、in/out 判定の表示を修正します。QCA の計算と数値の真理表は変更していません。詳細は[変更履歴](https://pyqca.readthedocs.io/en/latest/release_notes.html)を参照してください。依存関係の制約は、引き続き pip に明示的に指定する必要があります。
 
 公開前、または開発版をローカルで利用する場合:
 
@@ -79,10 +79,10 @@ pip install -c security-constraints.txt -e ".[mlqca]"
 pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
-PyPIに0.3.1が公開された後:
+PyPIに0.3.2が公開された後:
 
 ```bash
-python -m pip install "pyqca==0.3.1"
+python -m pip install "pyqca==0.3.2"
 ```
 
 ---
@@ -396,12 +396,17 @@ from qca.viz import (
     plot_xy,
 )
 
-plot_truth_table(model)
+plot_truth_table(model, outcome_threshold=0.8, pri_cut=0.5, frequency_cutoff=2)
 plot_configuration_chart(result)
 plot_xy(model, "policy")
 ```
 
 ---
+
+真理表の条件パターンと2つの棒グラフは同じ行順で表示されます。
+`outcome_threshold` は行整合度の基準値で、破線は Row Consistency 側に表示されます。
+in/out ラベルと枠線には `pri_cut` と `frequency_cutoff` も反映されます。
+解析と同じ閾値を明示的に渡してください。以前の `fit()` の設定は自動では引き継ぎません。
 
 ## 主要機能 7: Machine-Learning-Enhanced QCA
 

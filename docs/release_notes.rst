@@ -1,13 +1,34 @@
 Release notes
 =============
 
-0.3.1 (release preparation)
+0.3.2 (release preparation)
 ---------------------------
+
+This patch release addresses issue #65. It corrects truth-table visualization;
+QCA calculations, numerical truth tables, and minimization are unchanged.
+This entry describes release preparation and does not imply a PyPI upload.
+
+Truth-table visualization
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Align Outcome Mean and Row Consistency bars with the condition-pattern
+  rows, including single-row tables and non-default Matplotlib image origins.
+* Show the requested row-consistency cutoff on Row Consistency, replacing
+  the fixed 0.75 line. Remove the misleading cutoff line from Outcome Mean.
+* Add optional keyword-only ``pri_cut`` and ``frequency_cutoff`` arguments to
+  ``plot_truth_table`` and ``draw_truth_table``. The in/out labels and row
+  outlines apply all three cutoffs consistently with ``build_truth_table``.
+
+Existing positional arguments and default cutoff values remain supported.
+Pass analysis cutoffs explicitly when plotting; earlier ``fit()`` settings
+are not inferred from the model. See :doc:`user_guide/reporting`.
+
+0.3.1
+-----
 
 This maintenance release improves dependency management and installation
 instructions following PR #63. Public APIs and QCA analysis behavior are
-unchanged from 0.3.0. This entry describes the prepared release and does not
-imply a PyPI upload.
+unchanged from 0.3.0.
 
 Dependency management and installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

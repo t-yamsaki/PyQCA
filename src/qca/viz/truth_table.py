@@ -7,7 +7,7 @@ from typing import Any
 
 import numpy as np
 
-from qca._constants import COLOR_HIGH, CONSISTENCY_MODERATE
+from qca._constants import COLOR_HIGH
 from qca.viz._helpers import (
     _require_matplotlib,
     _save_if_path,
@@ -59,10 +59,23 @@ def draw_truth_table(
     outcome_threshold: float = 0.5,
     fontsize_cell: float = 9,
     fontsize_label: float = 8,
+    *,
+    pri_cut: float = 0.0,
+    frequency_cutoff: int = 1,
 ) -> None:
-    """Draw a truth-table heatmap across three axes."""
+    """Draw aligned truth-table rows using the requested inclusion cutoffs.
+
+    ``outcome_threshold`` is the row-consistency cutoff, as in
+    ``model.build_truth_table``. PRI and frequency also determine the in/out
+    labels and outlines. Pass the same cutoffs used for analysis explicitly;
+    plotting does not infer settings from an earlier ``model.fit`` call.
+    """
     plt = _require_matplotlib()
-    rows = model.build_truth_table(outcome_threshold=outcome_threshold)
+    rows = model.build_truth_table(
+        outcome_threshold=outcome_threshold,
+        pri_cut=pri_cut,
+        frequency_cutoff=frequency_cutoff,
+    )
     if not rows:
         ax_cond.text(
             0.5,
@@ -78,7 +91,7 @@ def draw_truth_table(
     matrix, _ = _build_condition_matrix(
         rows, conditions, model.set_conditions, model.multivalue_conditions
     )
-    ax_cond.imshow(matrix, aspect="auto", cmap="Blues", vmin=0, vmax=1)
+    ax_cond.imshow(matrix, aspect="auto", cmap="Blues", vmin=0, vmax=1, origin="upper")
 
     for row_index, row in enumerate(rows):
         for col_index, condition in enumerate(conditions):
@@ -133,7 +146,6 @@ def draw_truth_table(
         color=[consistency_color(v) for v in outcome_values],
         edgecolor="white",
     )
-    ax_outcome.axvline(outcome_threshold, color="gray", linestyle="--", linewidth=1.1)
     ax_outcome.set_xlim(0, 1.05)
     ax_outcome.set_yticks([])
     ax_outcome.set_title("Outcome Mean")
@@ -145,13 +157,14 @@ def draw_truth_table(
         color=[consistency_color(v) for v in consistency_values],
         edgecolor="white",
     )
-    ax_consist.axvline(
-        CONSISTENCY_MODERATE, color="gray", linestyle="--", linewidth=1.1
-    )
+    ax_consist.axvline(outcome_threshold, color="gray", linestyle="--", linewidth=1.1)
     ax_consist.set_xlim(0, 1.05)
     ax_consist.set_yticks([])
     ax_consist.set_title("Row Consistency")
     apply_grid_style(ax_consist, axis="x")
+    # imshow places row zero at the top; barh defaults to the opposite direction.
+    ax_outcome.set_ylim(ax_cond.get_ylim())
+    ax_consist.set_ylim(ax_cond.get_ylim())
 
 
 def plot_truth_table(
@@ -159,10 +172,22 @@ def plot_truth_table(
     outcome_threshold: float = 0.5,
     title: str | None = None,
     path: str | Path | None = None,
+    *,
+    pri_cut: float = 0.0,
+    frequency_cutoff: int = 1,
 ) -> Any:
-    """Plot a truth-table heatmap and return the figure."""
+    """Plot aligned conditions, outcome means, and row consistencies.
+
+    ``outcome_threshold`` sets the row-consistency cutoff and its reference
+    line. Supply ``pri_cut`` and ``frequency_cutoff`` to match the truth table
+    used for analysis; previous fit settings are not inferred automatically.
+    """
     plt = _require_matplotlib()
-    rows = model.build_truth_table(outcome_threshold=outcome_threshold)
+    rows = model.build_truth_table(
+        outcome_threshold=outcome_threshold,
+        pri_cut=pri_cut,
+        frequency_cutoff=frequency_cutoff,
+    )
     n_rows = max(len(rows), 1)
     n_conditions = max(len(getattr(model, "all_condition_names", [])), 1)
     fig, axes = plt.subplots(
@@ -172,7 +197,13 @@ def plot_truth_table(
         gridspec_kw={"width_ratios": [max(n_conditions, 1), 1.2, 1.2]},
     )
     draw_truth_table(
-        model, axes[0], axes[1], axes[2], outcome_threshold=outcome_threshold
+        model,
+        axes[0],
+        axes[1],
+        axes[2],
+        outcome_threshold=outcome_threshold,
+        pri_cut=pri_cut,
+        frequency_cutoff=frequency_cutoff,
     )
     fig.suptitle(title or "Truth Table")
     fig.tight_layout()

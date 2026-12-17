@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyqca"
-version = "0.3.1"
+version = "0.3.2"
 description = "Python-native toolkit for csQCA, mvQCA, fsQCA, gsQCA, and threshold-sweep analysis"
 readme = "README.md"
 license = "MIT"
