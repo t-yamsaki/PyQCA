@@ -510,6 +510,22 @@ These helpers keep publication-oriented exports, notebook inspection, and run me
 
 ---
 
+## Truth-table plots
+
+```python
+from qca.viz import plot_truth_table
+
+plot_truth_table(model, outcome_threshold=0.8, pri_cut=0.5, frequency_cutoff=2)
+```
+
+The condition grid, outcome means, and row consistencies share the same row
+order. `outcome_threshold` is the row-consistency cutoff; its dashed line is
+shown on Row Consistency. The in/out labels and outlines also apply `pri_cut`
+and `frequency_cutoff`. Supply the same cutoffs used in analysis explicitly;
+plotting a model does not inherit settings from a previous `fit()` call.
+
+---
+
 ## Machine-Learning-Enhanced QCA Workflow
 
 The optional `qca.mlqca` package implements a Python-native workflow inspired
@@ -827,7 +843,7 @@ model fit or one calibration choice.
 
 ## Installation
 
-This branch prepares **0.3.1**, a maintenance release for dependency constraints and installation guidance. Public APIs and QCA analysis behavior are unchanged from 0.3.0. See the [release notes](https://pyqca.readthedocs.io/en/latest/release_notes.html) for details. The constraints must be explicitly supplied to pip; installing 0.3.1 alone does not enforce them.
+This branch prepares **0.3.2**, a patch release fixing truth-table plot alignment, cutoff reference lines, and inclusion displays. QCA calculations and numerical truth tables are unchanged. See the [release notes](https://pyqca.readthedocs.io/en/latest/release_notes.html) for details. Dependency constraints still require explicit application with pip.
 
 For development installation:
 
@@ -846,10 +862,10 @@ pip install -c security-constraints.txt -e ".[mlqca]"
 pip install -c security-constraints.txt -e ".[mlqca-explain]"
 ```
 
-After version 0.3.1 is published to PyPI:
+After version 0.3.2 is published to PyPI:
 
 ```bash
-python -m pip install "pyqca==0.3.1"
+python -m pip install "pyqca==0.3.2"
 ```
 
 ---
